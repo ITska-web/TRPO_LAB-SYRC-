@@ -1,0 +1,21 @@
+OPENBLAS_DIR = ../OpenBLAS
+
+CC = gcc
+CFLAGS = -O3 -march=native -Wall -I./include -I$(OPENBLAS_DIR) -fopenmp
+LDFLAGS = -L$(OPENBLAS_DIR) -lopenblas -lm -lpthread
+
+TEST_DIR = ./tests
+TARGET = $(TEST_DIR)/testnaproizwoditelnost
+
+all: $(TARGET)
+
+$(TARGET): $(TEST_DIR)/testnaproizwoditelnost.c src/syrc.c
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+clean:
+	rm -f $(TARGET)
+
+run: all
+	@$(TARGET)
+
+.PHONY: all clean run
